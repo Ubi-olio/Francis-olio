@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 字体 (霞鹜文楷 LXGW WenKai Webfont) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css" />
+  <!-- favicon -->
+  <link rel="shortcut icon" href="/Francis-olio/images/favicon.ico">
+<link rel="stylesheet" href="/Francis-olio/css/style.css">
+
+
+  <!-- activeTitle -->
+  
+  <!-- inactiveTitle -->
+  
+
+  <title>从 π₀.₅ 到 π₁：机器人如何看、想、动？</title>
+  <!-- 注入配置到全局变量 -->
+  <script>
+    window.SITE_CONFIG = {
+      root: '/Francis-olio/',
+      activeTitle: "从 π₀.₅ 到 π₁：机器人如何看、想、动？",
+      inactiveTitle: '|ω･`)暗中观察',
+      gsap: {"enable":true,"entrance_stagger":0.08,"scroll_trigger":true,"parallax":true,"hover_effect":true}
+    };
+  </script>
+
+  <!-- 引入 GSAP 核心库及 ScrollTrigger 插件 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- 加载JS文件 -->
+  
+<script src="/Francis-olio/js/head.js"></script>
+<script src="/Francis-olio/js/iconfont.js"></script>
+<script src="/Francis-olio/js/header.js"></script>
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body class="">
+    <div id="swiper-container">
+  <img
+    src="/Francis-olio/images/swiper.jpg"
+    alt="Francis&#39; Olio" />
+  <div class="shadow"></div>
+</div>
+
+    <div class="body-page-view"><div id="header-container" class="header-top">
+  <div class="logo">
+    <a href="/Francis-olio/">
+       Francis&#39; Olio 
+    </a>
+  </div>
+
+  <button class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+    <span class="line line-1"></span>
+    <span class="line line-2"></span>
+    <span class="line line-3"></span>
+  </button>
+
+  <nav class="nav-menu">
+    <ul class="nav-list">
+       
+      <li>
+        <a href="/Francis-olio/">首页</a>
+      </li>
+      
+      <li>
+        <a href="/Francis-olio/posts">文章</a>
+      </li>
+      
+      <li>
+        <a href="/Francis-olio/stats">统计</a>
+      </li>
+      
+      <li>
+        <a href="/Francis-olio/about">关于</a>
+      </li>
+       
+    </ul>
+  </nav>
+</div>
+
+<div class="post-page">
+  <main class="post-container">
+    <article class="post-article">
+      <header class="post-header">
+        <h1 class="post-title">从 π₀.₅ 到 π₁：机器人如何看、想、动？</h1>
+        <div class="post-meta">
+          <div class="meta-item">
+            <p class="post-time">2026-12-18 18:00</p>
+          </div>
+          
+          <!-- <p class="meta-item">
+            <a class="post-category-link" href="/Francis-olio/categories/%E6%8A%80%E6%9C%AF/">技术</a>
+          </p> -->
+           
+          <p class="meta-item">
+            <a class="post-tag-none-link" href="/Francis-olio/tags/VLA/" rel="tag">VLA</a>, <a class="post-tag-none-link" href="/Francis-olio/tags/%CF%80%E2%82%81/" rel="tag">π₁</a>, <a class="post-tag-none-link" href="/Francis-olio/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/" rel="tag">具身智能</a>, <a class="post-tag-none-link" href="/Francis-olio/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/" rel="tag">强化学习</a>
+          </p>
+          
+        </div>
+      </header>
+
+      <div class="post-content"><p><a target="_blank" rel="noopener" href="https://www.pi.website/blog/pi1">Physical Intelligence · 2026 年 12 月 16 日发布</a> · <a target="_blank" rel="noopener" href="https://www.pi.website/download/pi1.pdf">π₁ 技术报告 · 2026 年 12 月版</a></p>
+<span id="more"></span>
+
+<h2 id="1-先看架构，沿着一次抓取读图"><a href="#1-先看架构，沿着一次抓取读图" class="headerlink" title="1. 先看架构，沿着一次抓取读图"></a>1. 先看架构，沿着一次抓取读图</h2><p>假设要把桌上的杯子放进水槽。机器人要认出目标，决定从哪一侧靠近，再生成一段能让夹爪靠近、闭合的控制指令。下面用这个例子串起论文的方法，实验结果单独放在第六节。</p>
+<div class="paper-diagram">
+<a href="/Francis-olio/images/pi1-reading/fig3.png" target="_blank" rel="noopener"><div class="lazy-image-container" >
+  <img class="lazy-image" 
+       src="/Francis-olio/images/pi1-reading/fig3.png" 
+       alt="π₁ 图 3，模型架构与各模块的连接" 
+       title="" 
+       loading="lazy" 
+       
+        style="display:block;width:100%;background:white"
+       onload="this.classList.add('loaded');" 
+       onerror="this.parentElement.classList.add('error');">
+  <div class="lazy-image-skeleton"></div>
+</div></a>
+<p class="paper-caption"><a target="_blank" rel="noopener" href="https://www.pi.website/download/pi1.pdf#page=4">Physical Intelligence · π₁ 原论文图 3</a>　模型架构与各模块的连接，点击查看大图。</p>
+</div>
+
+<p>读图 3 时，可以先看中间横着的三个模块。下文讨论的四个改进，分别涉及它们怎么训练、怎么交换信息。</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>拿杯子时关心的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>理解主干（VLM Backbone）</td>
+<td>哪个是目标杯子？把手在哪一侧？目前做到哪一步了？</td>
+</tr>
+<tr>
+<td>生成专家（Generation Expert）</td>
+<td>机械臂接下来怎么动？训练时还要预测画面将怎样变化。</td>
+</tr>
+<tr>
+<td>价值专家（Value Expert）</td>
+<td>从当前状态继续做下去，某段动作比通常的表现好多少？</td>
+</tr>
+</tbody></table>
+<p>三个模块各有分工。图里生成专家和价值专家都能读取主干的上下文，价值专家也有自己的权重。理解这点很重要，否则很容易把这张图读成“先生成视频，再让价值模型打分，最后选动作”的串行流程。</p>
+<h2 id="2-为什么从VLM改成自研视觉编码器-LLM？"><a href="#2-为什么从VLM改成自研视觉编码器-LLM？" class="headerlink" title="2. 为什么从VLM改成自研视觉编码器+LLM？"></a>2. 为什么从VLM改成自研视觉编码器+LLM？</h2><p>π₁ 觉得目前的通用VLM看图像的侧重点和机器人所需的不一样。<br>π₀.₅ 从预训练好的视觉语言模型 PaliGemma 出发。<br>π₁ 保留预训练语言模型，配上自己设计的视觉编码器 RoboViT，让视觉和动作从多模态预训练阶段就一起学。这就是标题里的 <strong>Action-native Pre-training</strong>。</p>
+<div class="paper-diagram">
+<a href="/Francis-olio/images/pi1-reading/fig16.png" target="_blank" rel="noopener"><div class="lazy-image-container" >
+  <img class="lazy-image" 
+       src="/Francis-olio/images/pi1-reading/fig16.png" 
+       alt="π₁ 图 16，冻结视觉特征后的探测实验" 
+       title="" 
+       loading="lazy" 
+       
+        style="display:block;width:100%;background:white"
+       onload="this.classList.add('loaded');" 
+       onerror="this.parentElement.classList.add('error');">
+  <div class="lazy-image-skeleton"></div>
+</div></a>
+<p class="paper-caption"><a target="_blank" rel="noopener" href="https://www.pi.website/download/pi1.pdf#page=18">Physical Intelligence · π₁ 原论文图 16</a>　冻结视觉特征后的探测实验，点击查看大图。</p>
+</div>
+
+<p>图 16 的做法是冻结视觉编码器，再训练小型预测器，检查从现有特征里能读出什么。挑三项放在一起看，差异很直观。</p>
+<table>
+<thead>
+<tr>
+<th>测试</th>
+<th align="right">SigLIP 2</th>
+<th align="right">Qwen3-VL</th>
+<th align="right">π₁ ViT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ImageNet 分类准确率</td>
+<td align="right">87%</td>
+<td align="right">82%</td>
+<td align="right">80%</td>
+</tr>
+<tr>
+<td>腕部相机下的夹爪状态识别准确率</td>
+<td align="right">72%</td>
+<td align="right">69%</td>
+<td align="right"><strong>95%</strong></td>
+</tr>
+<tr>
+<td>动作预测 L1 误差，越低越好</td>
+<td align="right">0.117</td>
+<td align="right">0.121</td>
+<td align="right"><strong>0.109</strong></td>
+</tr>
+</tbody></table>
+<p>按 ImageNet 分类成绩挑编码器，π₁ 在这三者里排最后。换成判断夹爪状态，排名就反过来了。<strong>挑机器人视觉模型时，还得看下游控制需要的信息保留得怎么样。</strong> 这组探测实验本身不测真机抓取成功率。</p>
+<h2 id="3-视频预测怎样帮到动作生成？"><a href="#3-视频预测怎样帮到动作生成？" class="headerlink" title="3. 视频预测怎样帮到动作生成？"></a>3. 视频预测怎样帮到动作生成？</h2><p>看一条抓取示范，机器人日志里记录了夹爪何时闭合，相机也记录了杯子随后有没有离开桌面。π₁ 把这两份记录都用上了。生成专家在动作空间里学习生成连续动作块，在视频编码器压缩后的潜在空间里学习预测未来画面，两项任务都使用 Flow Matching。</p>
+<div class="paper-grid">
+<div class="paper-card"><p><strong>训练时</strong></p><p>同一个生成专家处理动作和视频。视频预测可以读取动作信息，动作预测不能读取未来视频。两个目标各自计算误差。</p></div>
+<div class="paper-card"><p><strong>真机执行时</strong></p><p>给定当前观测和推理上下文，生成专家可以只输出动作块。下一轮根据相机真正拍到的画面继续决策。</p></div>
+</div>
+
+<aside class="paper-question"><p class="paper-callout-title">动作 Token 看不到未来视频 Token，视频训练怎么影响动作？</p><p>注意力掩码限制的是这次前向计算能读到什么。反向传播时，两个损失都能更新生成专家的共享参数。下一次预测动作，用的已经是这套更新过的参数。</p></aside>
+
+<p>例如，要预测杯子会不会跟着夹爪抬起来，模型就有动力区分“夹爪在杯柄旁边”和“夹爪已经扣住杯柄”。这种区别对生成抓取动作也有用。它解释了一种可能的迁移机制，实验并没有单独测出模型是否学会了这条具体规律。</p>
+<p>这里还有一条梯度边界。按照<a target="_blank" rel="noopener" href="https://www.pi.website/download/pi1.pdf#page=5">论文第 3.3 节</a>的 Knowledge Insulation 设计，生成专家可以读主干的 KV Cache，但它的梯度不会沿这条连接回传给主干。</p>
+<p><strong>和世界模型有什么关系？</strong> 给定动作预测之后的画面，具备了世界模型的一部分功能。若用它做在线规划，还可以分别模拟从左抓、从右抓的后果，再比较方案。π₁ 公开的控制流程无需每次抓取都做这一步。视频预测的收益可以在训练阶段留在共享参数里。</p>
+<h2 id="4-从模仿示范到利用动作的优劣"><a href="#4-从模仿示范到利用动作的优劣" class="headerlink" title="4. 从模仿示范到利用动作的优劣"></a>4. 从模仿示范到利用动作的优劣</h2><p>π₀.₅ 的动作学习以模仿示范为主。可同样是成功拿起杯子，一条轨迹一次就抓稳了，另一条抓空两次才成功。如果只看结尾，两条都算成功。怎样利用中间过程的差别？</p>
+<p>π₁ 延续了 PI 此前的优势条件强化学习路线。价值专家学习估计两种量。</p>
+<ul>
+<li><strong>V(s)</strong> 估计从当前状态出发，按策略继续执行，预期能得到多少回报。</li>
+<li><strong>Q(s,a)</strong> 估计从同一状态出发，先执行指定动作，再继续执行，预期能得到多少回报。</li>
+</ul>
+<p>用经典的优势函数来理解，<code>A(s,a) = Q(s,a) − V(s)</code>。它关心的就是在这个处境下，选这段动作比通常表现好多少。具体差异取决于奖励和后续结果。</p>
+<p>π₁ 进一步用连续的<strong>优势分位数</strong>来表示动作相对好坏。训练时，策略同时看到动作和相应的条件标签。推理时，给定偏向高优势的条件，引导策略生成与更好表现相符的动作。这也解释了为什么图 3 有价值专家，却不要求真机每一步都先采样一堆动作再逐条打分。</p>
+<h2 id="5-从一句子任务到多层次推理"><a href="#5-从一句子任务到多层次推理" class="headerlink" title="5. 从一句子任务到多层次推理"></a>5. 从一句子任务到多层次推理</h2><p>π₀.₅ 可以先把“收拾桌面”分解成“把杯子放进水槽”。动作专家还能读取图像和任务相关的特征。到了 π₁，值得关注的是，<strong>生成动作之前，上下文里多了哪些信息？</strong></p>
+<p><a target="_blank" rel="noopener" href="https://www.pi.website/download/pi1.pdf#page=6">论文图 4</a>把推理分为任务层和运动层。仍以收拾桌面为例。</p>
+<div class="paper-flow">
+<p><strong>任务层</strong>　盘子已经收走，杯子还在桌上。更新计划，下一步把杯子放进水槽。</p>
+<p>↓ 结合物体位置与最近的观察</p>
+<p><strong>运动层</strong>　杯柄在右边，夹爪还停在杯口上方。先调整接近方向。</p>
+<p>↓ 生成专家读取包含这些信息的上下文</p>
+<p><strong>连续动作块</strong>　生成接下来一段控制指令，执行后再结合新观测更新决策。</p>
+</div>
+
+<p>短期视觉记忆保留当前和此前几次观察，能帮助判断杯子刚才有没有移动。长期文本记忆记录计划、已完成的子任务和相关物体状态。即使盘子离开视野，机器人也有机会记得它已经收过了。</p>
+<p>这两种信息的更新节奏也不同。手腕调了一次角度，通常不必重新规划整张桌子的收拾顺序。π₁ 可以按需要调整推理量。</p>
+<h2 id="6-实验里，哪些改进真的有用？"><a href="#6-实验里，哪些改进真的有用？" class="headerlink" title="6. 实验里，哪些改进真的有用？"></a>6. 实验里，哪些改进真的有用？</h2><div class="paper-diagram">
+<a href="/Francis-olio/images/pi1-reading/fig17.png" target="_blank" rel="noopener"><div class="lazy-image-container" >
+  <img class="lazy-image" 
+       src="/Francis-olio/images/pi1-reading/fig17.png" 
+       alt="π₁ 图 17，短程与长程任务的消融实验" 
+       title="" 
+       loading="lazy" 
+       
+        style="display:block;width:100%;background:white"
+       onload="this.classList.add('loaded');" 
+       onerror="this.parentElement.classList.add('error');">
+  <div class="lazy-image-skeleton"></div>
+</div></a>
+<p class="paper-caption"><a target="_blank" rel="noopener" href="https://www.pi.website/download/pi1.pdf#page=18">Physical Intelligence · π₁ 原论文图 17</a>　短程与长程任务的消融实验，点击查看大图。</p>
+</div>
+
+<p>读图时要分清两个指标。每小时成功次数同时受速度和出错次数影响。任务进度得分衡量做到了哪一步，83% 的进度不能读成 83% 的任务全部成功。</p>
+<table>
+<thead>
+<tr>
+<th>短程任务</th>
+<th align="right">成功次数&#x2F;小时</th>
+<th align="right">进度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Qwen3-VL 主干</td>
+<td align="right">36.4</td>
+<td align="right">73%</td>
+</tr>
+<tr>
+<td>去掉高级推理</td>
+<td align="right">41.7</td>
+<td align="right">78%</td>
+</tr>
+<tr>
+<td>去掉视频联合训练</td>
+<td align="right">44.0</td>
+<td align="right">76%</td>
+</tr>
+<tr>
+<td>关闭优势条件</td>
+<td align="right">44.8</td>
+<td align="right">79%</td>
+</tr>
+<tr>
+<td><strong>完整 π₁</strong></td>
+<td align="right"><strong>49.9</strong></td>
+<td align="right"><strong>83%</strong></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>长程任务</th>
+<th align="right">成功次数&#x2F;小时</th>
+<th align="right">进度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Qwen3-VL 主干</td>
+<td align="right">3.4</td>
+<td align="right">59%</td>
+</tr>
+<tr>
+<td>去掉高级推理</td>
+<td align="right">6.5</td>
+<td align="right">71%</td>
+</tr>
+<tr>
+<td><strong>完整 π₁</strong></td>
+<td align="right"><strong>9.8</strong></td>
+<td align="right"><strong>79%</strong></td>
+</tr>
+</tbody></table>
+<p>最能回答开头疑问的是视频这一行。去掉训练时的视频预测，短程进度从 83% 降到 76%。<strong>推理时不生成视频，训练时学过预测视频仍然有用。</strong> 长程组只进一步测试了两项改动。</p>
+<p>还有两处容易误读。换用 Qwen3-VL 改变了整套视觉语言预训练方案，收益不能全算在 RoboViT 头上。关闭优势条件则是在推理时将分位数设为零，模型仍然经历了原来的训练。</p>
+<p>推理这组也很有意思。长程任务中，完整模型每小时成功 9.8 次，去掉高级推理后只有 6.5 次。多花时间想一想，最终每小时反而做成了更多事。少走弯路可能是原因之一，这张图没有把节省的时间逐项拆开。</p>
+<p><a target="_blank" rel="noopener" href="https://www.pi.website/blog/pi1">官方发布页</a>还报告了另一项长程指标。以专家遥操作同一机器人所需的时长表示任务难度，取拟合任务进度达到 50% 的位置，π₀.₅ 约为 8 秒，π₀.₇ 为 39 秒，π₁ 接近 7 分钟。这里的分钟数描述任务难度，不能当成机器人连续运行的时长上限。</p>
+<h2 id="7-我的思考"><a href="#7-我的思考" class="headerlink" title="7. 我的思考"></a>7. 我的思考</h2><p>上一篇讨论 S2 给 S1 传什么，我首先想到的是目标位姿、关键点和语义特征。读完图 16，我觉得还得往前问一步。<strong>上层的视觉表示里，究竟保留了多少下层需要的细节？</strong></p>
+<p>假如大模型能准确说出“拿起带把手的杯子”，却很难从它的视觉特征中读出夹爪是否已经扣住杯柄，给下层写一份更详细的计划能补回这条信息吗？<br>一个想做的小实验是固定任务、相机和动作策略结构，分别接入冻结的通用视觉特征和机器人视觉特征，用同一批示范训练。除了统计杯子有没有拿起来，还把失败拆成找错目标、对准失败和夹住后滑落。这样或许更容易看出，哪些错误值得让上层多想一步，哪些需要让下层看得更清楚。</p>
+</div>
+
+      <footer class="post-footer">
+        <div class="post-nav">
+          
+          <div class="post-nav-prev"></div>
+           
+          <div class="post-nav-next">
+            <a href="/Francis-olio/2026/12/18/skydive-system-one/" rel="next">
+              从 Skydive 到具身智能：大模型足够快，System 1 还需要独立存在吗？
+            </a>
+            <i class="fa fa-chevron-right"></i>
+          </div>
+          
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <nav class="pagination">
+  
+  <div class="pagination-placeholder"></div>
+  
+</nav>
+
+</div>
+</div>
+    <footer class="footer-container">
+  <div class="footer-content">
+    <p class="footer-text">
+      © 2026
+      <a href="" target="_blank">Francis / Olio / 陈立</a>.
+      All Rights Reserved.
+    </p>
+    <p class="footer-text">
+      Powered by <a href="https://hexo.io" target="_blank">Hexo</a> | Theme by 
+      <a href="https://github.com/AsukaCC/YoruKumo" target="_blank">YoruKumo</a>
+    </p>
+    <p class="footer-text">
+      <span>本站已运行</span>
+      <span id="runtime" class="runtime-badge"></span>
+    </p>
+  </div>
+</footer>
+
+<script>
+  function calculateRuntime() {
+    // 网站开始运行的时间，格式：年-月-日
+    const startTime = new Date('Sat Jun 27 2026 09:00:00 GMT+0900 (Japan Standard Time)');
+    const currentTime = new Date();
+
+    const timeDiff = currentTime - startTime;
+    const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+      (timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+    );
+    const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+    const dayStr = ' 天 ';
+    const hourStr = ' 小时 ';
+    const minuteStr = ' 分 ';
+    const secondStr = ' 秒';
+
+    document.getElementById(
+      'runtime'
+    ).innerHTML = `${days}${dayStr}${hours}${hourStr}${minutes}${minuteStr}${seconds}${secondStr}`;
+  }
+
+  // 初始运行
+  calculateRuntime();
+  // 每秒更新一次
+  setInterval(calculateRuntime, 1000);
+</script>
+
+
+    <div class="to-top">
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="#icon-arrowup"></use>
+  </svg>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const toTop = document.querySelector('.to-top');
+    if (!toTop) return;
+
+    const hasGsap = typeof gsap !== 'undefined';
+
+    if (hasGsap) {
+      // 初始隐藏状态
+      gsap.set(toTop, { opacity: 0, scale: 0.6, display: 'none' });
+      
+      let isVisible = false;
+
+      window.addEventListener('scroll', function () {
+        const shouldShow = window.scrollY > window.innerHeight;
+        
+        if (shouldShow && !isVisible) {
+          isVisible = true;
+          gsap.killTweensOf(toTop);
+          gsap.set(toTop, { display: 'flex' });
+          gsap.to(toTop, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.4,
+            ease: 'back.out(1.7)'
+          });
+        } else if (!shouldShow && isVisible) {
+          isVisible = false;
+          gsap.killTweensOf(toTop);
+          gsap.to(toTop, {
+            opacity: 0,
+            scale: 0.6,
+            duration: 0.3,
+            ease: 'power2.in',
+            onComplete: () => {
+              if (!isVisible) gsap.set(toTop, { display: 'none' });
+            }
+          });
+        }
+      });
+
+      // Hover 交互与磁性效果在 animation.js 中全局托管
+    } else {
+      // 优雅降级：传统滚动监听
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > window.innerHeight) {
+          toTop.style.display = 'flex';
+        } else {
+          toTop.style.display = 'none';
+        }
+      });
+    }
+
+    // 点击事件
+    toTop.addEventListener('click', function () {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    });
+  });
+</script>
+
+    
+<script src="/Francis-olio/js/animation.js"></script>
+<script src="/Francis-olio/js/highlight.js"></script>
+<script src="/Francis-olio/js/image-viewer.js"></script>
+
+  <script src="/Francis-olio/js/tasklist.js"></script>
+</body>
+</html>
