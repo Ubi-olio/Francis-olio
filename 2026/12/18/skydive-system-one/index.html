@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 字体 (霞鹜文楷 LXGW WenKai Webfont) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css" />
+  <!-- favicon -->
+  <link rel="shortcut icon" href="/Francis-olio/images/favicon.ico">
+<link rel="stylesheet" href="/Francis-olio/css/style.css">
+
+
+  <!-- activeTitle -->
+  
+  <!-- inactiveTitle -->
+  
+
+  <title>从 Skydive 到具身智能：大模型足够快，System 1 还需要独立存在吗？</title>
+  <!-- 注入配置到全局变量 -->
+  <script>
+    window.SITE_CONFIG = {
+      root: '/Francis-olio/',
+      activeTitle: "从 Skydive 到具身智能：大模型足够快，System 1 还需要独立存在吗？",
+      inactiveTitle: '|ω･`)暗中观察',
+      gsap: {"enable":true,"entrance_stagger":0.08,"scroll_trigger":true,"parallax":true,"hover_effect":true}
+    };
+  </script>
+
+  <!-- 引入 GSAP 核心库及 ScrollTrigger 插件 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- 加载JS文件 -->
+  
+<script src="/Francis-olio/js/head.js"></script>
+<script src="/Francis-olio/js/iconfont.js"></script>
+<script src="/Francis-olio/js/header.js"></script>
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body class="">
+    <div id="swiper-container">
+  <img
+    src="/Francis-olio/images/swiper.jpg"
+    alt="Francis&#39; Olio" />
+  <div class="shadow"></div>
+</div>
+
+    <div class="body-page-view"><div id="header-container" class="header-top">
+  <div class="logo">
+    <a href="/Francis-olio/">
+       Francis&#39; Olio 
+    </a>
+  </div>
+
+  <button class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+    <span class="line line-1"></span>
+    <span class="line line-2"></span>
+    <span class="line line-3"></span>
+  </button>
+
+  <nav class="nav-menu">
+    <ul class="nav-list">
+       
+      <li>
+        <a href="/Francis-olio/">首页</a>
+      </li>
+      
+      <li>
+        <a href="/Francis-olio/posts">文章</a>
+      </li>
+      
+      <li>
+        <a href="/Francis-olio/stats">统计</a>
+      </li>
+      
+      <li>
+        <a href="/Francis-olio/about">关于</a>
+      </li>
+       
+    </ul>
+  </nav>
+</div>
+
+<div class="post-page">
+  <main class="post-container">
+    <article class="post-article">
+      <header class="post-header">
+        <h1 class="post-title">从 Skydive 到具身智能：大模型足够快，System 1 还需要独立存在吗？</h1>
+        <div class="post-meta">
+          <div class="meta-item">
+            <p class="post-time">2026-12-18 09:00</p>
+          </div>
+          
+          <!-- <p class="meta-item">
+            <a class="post-category-link" href="/Francis-olio/categories/%E6%8A%80%E6%9C%AF/">技术</a>
+          </p> -->
+           
+          <p class="meta-item">
+            <a class="post-tag-none-link" href="/Francis-olio/tags/RUA/" rel="tag">RUA</a>, <a class="post-tag-none-link" href="/Francis-olio/tags/Skydive/" rel="tag">Skydive</a>, <a class="post-tag-none-link" href="/Francis-olio/tags/VLA/" rel="tag">VLA</a>, <a class="post-tag-none-link" href="/Francis-olio/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/" rel="tag">具身智能</a>
+          </p>
+          
+        </div>
+      </header>
+
+      <div class="post-content"><p><a href="/Francis-olio/2026/12/15/rua-system-one/">上一篇读完三篇 RUA 论文</a>时，我还在想，如果大脑足够聪明，机器人需要一个怎样的小脑？几天后，看到 OpenAI 发布 Skydive，讨论区里已经有人在问，等大脑足够快，小脑是不是就可以省掉了？</p>
+<p>先拿一个具体的场景来想。机械臂正在伸手拿杯子，杯子滑了一下，同时用户改口说“别拿了”。<strong>修正抓取位置和听懂用户改口，等的是同一个系统吗？</strong></p>
+<span id="more"></span>
+
+<h2 id="1-Skydive-快在哪里？"><a href="#1-Skydive-快在哪里？" class="headerlink" title="1. Skydive 快在哪里？"></a>1. Skydive 快在哪里？</h2><p>12 月 14 日，OpenAI 发布了桌面操作 Agent <a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">Skydive</a>。过去，模型请求一张截图，决定点哪里，执行后再请求下一张截图。Skydive 持续接收桌面视频和语音，操作还没结束，新画面就可以传进来。用户也可以中途改口。</p>
+<p>OpenAI 用同一个 GPT-6.1 Terra 做了对比。</p>
+<table>
+<thead>
+<tr>
+<th>测量内容</th>
+<th>原有 ChatGPT 电脑操作</th>
+<th>Skydive</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>看到新信息后做出点击的响应速度</td>
+<td>1×</td>
+<td>默认档 17×，最快档 26×</td>
+</tr>
+<tr>
+<td>OSWorld 2.1 每项任务耗时</td>
+<td>约 11 分钟</td>
+<td>约 2 分钟</td>
+</tr>
+<tr>
+<td>任务成功率</td>
+<td>作为基准</td>
+<td>与基准相近</td>
+</tr>
+</tbody></table>
+<p>看到 26 倍时，我最想知道的是机械臂能不能也快这么多。仔细看测量方法就会发现，第一行测的是看见变化到点击的响应，第二行才是完整任务耗时。两行都没有测机器人能以多高的频率稳定输出关节指令。</p>
+<p>这组结果也接上了上一篇关于 Harness 的疑问。同一个模型，换了一套接收观察、推理和执行操作的方式，完成任务的时间就大幅缩短了。官方同时改动了推理系统和交互软件，单靠这组数据还分不出各自的贡献。</p>
+<h2 id="2-S2-给指令慢，S1-再快有什么用？"><a href="#2-S2-给指令慢，S1-再快有什么用？" class="headerlink" title="2. S2 给指令慢，S1 再快有什么用？"></a>2. S2 给指令慢，S1 再快有什么用？</h2><p>如果 System 2 每次只给一步指令，System 1 只负责翻译这一步，那它翻译得再快，下一步还是得等。</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/html/2503.14734v1">NVIDIA 的 GR00T N1 论文</a>给出了一个具体例子。作者在 L40 GPU 上报告了两种频率。</p>
+<div class="paper-flow">
+<p><strong>System 2 · 10 Hz</strong>　视觉语言模型结合画面和指令，提取当前任务的特征。</p>
+<p>↓ 上层特征可以重复使用</p>
+<p><strong>System 1 · 120 Hz</strong>　动作模块结合这些特征和机器人状态，生成连续控制指令。</p>
+</div>
+
+<p>按这个频率估算，上层特征每 100 毫秒更新一次，这段时间里下层可以产生约 12 个控制步。关键在于，<strong>同一份任务信息可以指导接下来的一段运动。</strong></p>
+<p>回到开头的例子。如果下层只能读到关节状态，它能发现手臂没有走到预期位置，却未必知道杯子滑了。要是语音只传给上层，下层更新得再快，也得等新的任务信息才能知道用户改了主意。判断系统反应快不快，还得问变化最先被谁看见。</p>
+<h2 id="3-π₀-₅-的-Action-Expert-也可以这样理解"><a href="#3-π₀-₅-的-Action-Expert-也可以这样理解" class="headerlink" title="3. π₀.₅ 的 Action Expert 也可以这样理解"></a>3. π₀.₅ 的 Action Expert 也可以这样理解</h2><p>再看 <a target="_blank" rel="noopener" href="https://arxiv.org/html/2504.16054v1">π₀.₅ 的图 3</a>，就容易理解动作专家在做什么了。面对“收拾卧室”，模型先根据现场画面推断出“拿起枕头”这样的子任务，再结合观测生成具体动作。</p>
+<div class="paper-grid">
+<div class="paper-card"><p><strong>按 S2 理解</strong></p><p>从整间卧室的画面和用户要求中，决定眼下先做哪件事。</p></div>
+<div class="paper-card"><p><strong>按 S1 理解</strong></p><p>动作专家结合上层特征与机器人状态，通过 Flow Matching 生成一段连续动作。</p></div>
+</div>
+
+<p>这里借用的是功能分工。一次预测未来 50 个控制步，和根据 50 次新观察分别做决定，是两回事。比如生成动作块后枕头被人挪走，纠偏要等系统再次获取相关观测并更新动作。只看动作块长度，推不出它对变化的反应速度。</p>
+<h2 id="4-RUA-究竟有没有-System-1？"><a href="#4-RUA-究竟有没有-System-1？" class="headerlink" title="4. RUA 究竟有没有 System 1？"></a>4. RUA 究竟有没有 System 1？</h2><p>最初我以为，RUA 直接调用函数，早就省掉了 S1。后来发现，自己把 S1 和一个独立训练的神经网络画上了等号。</p>
+<p>假设夹爪要去 50 厘米外的目标位置。模型只写了一行 <code>move_to(target_pose)</code>，中间几十厘米怎么走？</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/html/2611.01560">uni-robot-agent 附录 D</a> 里的 <code>move</code> 会从实测位姿出发，朝目标生成一个中间位姿。执行后再读一次实际位置，根据新的起点继续推进。模型调用一次，工具内部已经走了多轮。</p>
+<p><strong>按功能划分，这段运动执行程序承担了部分 S1 职责。</strong> 它可以用插值、运动规划、逆运动学和状态反馈实现。至于它有没有能力绕过新出现的障碍，还要看能获取什么观测、调用什么算法。</p>
+<p>所以我现在会把两个问题分开。要不要单独部署一个动作网络？如果把它拿掉，谁接手两次上层决策之间的运动生成和纠偏？Skydive 的桌面提速结果还回答不了后一个问题。</p>
+<h2 id="5-调用-move-to-就透明了吗？"><a href="#5-调用-move-to-就透明了吗？" class="headerlink" title="5. 调用 move_to() 就透明了吗？"></a>5. 调用 move_to() 就透明了吗？</h2><p>最近看到一篇讨论 GPT + VLA 架构的文章，评论区里有两种说法让我印象很深。</p>
+<p>一位读者觉得，既然通用大模型的视觉理解和推理能力越来越强，何不多给它几个轻量工具，让它自己组织操作？另一位拿编程 Agent 举例。模型用正则搜索函数、读文件、追踪调用关系，每一步都能根据结果决定下一步查什么。要是把整个抓取任务交给一个外部策略，上层还能看到多少执行细节？</p>
+<aside class="paper-question"><p class="paper-callout-title">我的疑问</p><p>如果说外部策略对 GPT 是个黑盒，那么只返回成功或失败的 <code>move_to()</code> 又何尝不是？</p></aside>
+
+<p>即使开发者能逐行解释规划器的源码，调用它的 Agent 也可能连机械臂准备从杯子哪一侧绕过去都看不到。<strong>开发者能解释算法，和 Agent 能检查这一次的执行过程，是两种不同的透明度。</strong></p>
+<p>假如把接口拆开，Agent 可以先查看计划轨迹，执行期间查询进度，发现偏差后请求中止。下面只是一种接口设想。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">plan = plan_trajectory(target_pose)</span><br><span class="line"><span class="keyword">if</span> check_collision(plan):</span><br><span class="line">    request_replan()</span><br><span class="line"><span class="keyword">else</span>:</span><br><span class="line">    handle = execute_async(plan)</span><br><span class="line">    status = get_execution_status(handle)</span><br></pre></td></tr></table></figure>
+
+<p>这样，抓取失败后至少有机会分清，是规划阶段就没找到可行路径，还是机械臂执行到一半停住了。真正需要即时响应的保护措施仍应由底层独立执行。</p>
+<h2 id="6-S2-应该向-S1-传递什么？"><a href="#6-S2-应该向-S1-传递什么？" class="headerlink" title="6. S2 应该向 S1 传递什么？"></a>6. S2 应该向 S1 传递什么？</h2><p>同一件衣服，同一张桌子，同样的初始画面。用户有时想把衣服对折，有时只想折左袖。如果下层看到的输入完全一样，它从哪里知道这次该做哪一个？</p>
+<table>
+<thead>
+<tr>
+<th>上层传递的内容</th>
+<th>以折左袖为例</th>
+<th>下层还要解决什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>技能编号</td>
+<td>调用折左袖技能</td>
+<td>找到这件衣服的左袖</td>
+</tr>
+<tr>
+<td>目标位姿</td>
+<td>夹爪停在袖口上方</td>
+<td>抓住后往哪折</td>
+</tr>
+<tr>
+<td>空间关键点</td>
+<td>袖口、折叠线、落点</td>
+<td>双臂怎么配合，布料滑动后怎么修正</td>
+</tr>
+<tr>
+<td>目标图像</td>
+<td>展示折好后的样子</td>
+<td>如何从当前状态到达目标</td>
+</tr>
+<tr>
+<td>任务特征向量</td>
+<td>传递上层编码的视觉与语义信息</td>
+<td>学会解读特征并生成动作</td>
+</tr>
+</tbody></table>
+<p>把左袖换成右袖，可能只需要改一个参数。但如果衣服已经皱成一团，一开始给出的关键点可能很快失效。<strong>接口还得约定，目标失效后谁能发现，谁来更新。</strong></p>
+<p>这也是我对运动执行基座的期待。成熟的几何问题可以交给规划算法，难以写清楚的动作细节可以交给学习型策略。两者都需要把执行到了哪一步、哪里出了偏差告诉上层。</p>
+<h2 id="7-接下来想研究的问题"><a href="#7-接下来想研究的问题" class="headerlink" title="7. 接下来想研究的问题"></a>7. 接下来想研究的问题</h2><p><strong>① System 1 存在的必要性究竟来自哪里？</strong></p>
+<p>除了推理延迟和计算成本，连续动作生成本身是否需要专门的模型结构？</p>
+<p><strong>② 哪些运动技能应该参数化，哪些应该通过传统算法实现？</strong></p>
+<p>哪些动作细节值得用示范数据学进模型权重？对于已有成熟数学模型和控制算法的任务，重新学习能带来什么额外收益？</p>
+<p><strong>③ System 2 应该向 System 1 传递什么？</strong></p>
+<p>换一台机械臂，或者换一种衣服，哪些目标描述可以继续用？怎样让下层及时纠偏，同时让上层看得懂执行反馈？</p>
+</div>
+
+      <footer class="post-footer">
+        <div class="post-nav">
+          
+          <div class="post-nav-prev"></div>
+           
+          <div class="post-nav-next">
+            <a href="/Francis-olio/2026/12/15/rua-system-one/" rel="next">
+              读完三篇 RUA 论文，回头再看机器人每一步由谁决定
+            </a>
+            <i class="fa fa-chevron-right"></i>
+          </div>
+          
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <nav class="pagination">
+  
+  <div class="pagination-placeholder"></div>
+  
+</nav>
+
+</div>
+</div>
+    <footer class="footer-container">
+  <div class="footer-content">
+    <p class="footer-text">
+      © 2026
+      <a href="" target="_blank">Francis / Olio / 陈立</a>.
+      All Rights Reserved.
+    </p>
+    <p class="footer-text">
+      Powered by <a href="https://hexo.io" target="_blank">Hexo</a> | Theme by 
+      <a href="https://github.com/AsukaCC/YoruKumo" target="_blank">YoruKumo</a>
+    </p>
+    <p class="footer-text">
+      <span>本站已运行</span>
+      <span id="runtime" class="runtime-badge"></span>
+    </p>
+  </div>
+</footer>
+
+<script>
+  function calculateRuntime() {
+    // 网站开始运行的时间，格式：年-月-日
+    const startTime = new Date('Sat Jun 27 2026 09:00:00 GMT+0900 (Japan Standard Time)');
+    const currentTime = new Date();
+
+    const timeDiff = currentTime - startTime;
+    const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+      (timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+    );
+    const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+    const dayStr = ' 天 ';
+    const hourStr = ' 小时 ';
+    const minuteStr = ' 分 ';
+    const secondStr = ' 秒';
+
+    document.getElementById(
+      'runtime'
+    ).innerHTML = `${days}${dayStr}${hours}${hourStr}${minutes}${minuteStr}${seconds}${secondStr}`;
+  }
+
+  // 初始运行
+  calculateRuntime();
+  // 每秒更新一次
+  setInterval(calculateRuntime, 1000);
+</script>
+
+
+    <div class="to-top">
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="#icon-arrowup"></use>
+  </svg>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const toTop = document.querySelector('.to-top');
+    if (!toTop) return;
+
+    const hasGsap = typeof gsap !== 'undefined';
+
+    if (hasGsap) {
+      // 初始隐藏状态
+      gsap.set(toTop, { opacity: 0, scale: 0.6, display: 'none' });
+      
+      let isVisible = false;
+
+      window.addEventListener('scroll', function () {
+        const shouldShow = window.scrollY > window.innerHeight;
+        
+        if (shouldShow && !isVisible) {
+          isVisible = true;
+          gsap.killTweensOf(toTop);
+          gsap.set(toTop, { display: 'flex' });
+          gsap.to(toTop, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.4,
+            ease: 'back.out(1.7)'
+          });
+        } else if (!shouldShow && isVisible) {
+          isVisible = false;
+          gsap.killTweensOf(toTop);
+          gsap.to(toTop, {
+            opacity: 0,
+            scale: 0.6,
+            duration: 0.3,
+            ease: 'power2.in',
+            onComplete: () => {
+              if (!isVisible) gsap.set(toTop, { display: 'none' });
+            }
+          });
+        }
+      });
+
+      // Hover 交互与磁性效果在 animation.js 中全局托管
+    } else {
+      // 优雅降级：传统滚动监听
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > window.innerHeight) {
+          toTop.style.display = 'flex';
+        } else {
+          toTop.style.display = 'none';
+        }
+      });
+    }
+
+    // 点击事件
+    toTop.addEventListener('click', function () {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    });
+  });
+</script>
+
+    
+<script src="/Francis-olio/js/animation.js"></script>
+<script src="/Francis-olio/js/highlight.js"></script>
+<script src="/Francis-olio/js/image-viewer.js"></script>
+
+  <script src="/Francis-olio/js/tasklist.js"></script>
+</body>
+</html>
