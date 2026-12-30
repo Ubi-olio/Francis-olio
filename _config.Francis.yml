@@ -31,10 +31,11 @@ footer:
 
 # 关于页面配置
 about:
-  name: 'Francis / Olio / 陈立'
-  description: '在日本研究室的混合型博主，记录技术与生活'
+  name: 'Li Chen（陈立）'
+  description: 'Dalian University of Technology（大连理工大学）'
   avatar: /images/francis-avatar.jpg
-  email: 'faith18343@gmail.com'
+  email: 'chenli@mail.dlut.edu.cn'
+  personal_email: 'faith18343@gmail.com'
   wechat: ''
   qq: ''
   github: ''
